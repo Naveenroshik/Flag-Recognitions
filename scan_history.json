@@ -1,0 +1,163 @@
+[
+  {
+    "id": "20261222_203325_709599",
+    "timestamp": "2026-12-22 20:33:25",
+    "country": "Guernsey",
+    "confidence": 0.997917,
+    "shared_aliases": [],
+    "source": "66bf25a3e02b11174190fbd4_gg.svg",
+    "format": "SVG",
+    "is_unknown": false,
+    "max_cos": 0.8483,
+    "thumbnail": "history/20261222_203325_709599.png"
+  },
+  {
+    "id": "20261222_203313_e66b09",
+    "timestamp": "2026-12-22 20:33:13",
+    "country": "Wales",
+    "confidence": 0.999198,
+    "shared_aliases": [],
+    "source": "66bf25a3115be590e9bd10e9_gb-wls.svg",
+    "format": "SVG",
+    "is_unknown": false,
+    "max_cos": 0.878,
+    "thumbnail": "history/20261222_203313_e66b09.png"
+  },
+  {
+    "id": "20261222_201315_333181",
+    "timestamp": "2026-12-22 20:13:15",
+    "country": "Guam",
+    "confidence": 0.99338,
+    "shared_aliases": [],
+    "source": "Screenshot 2026-12-21 215507.png",
+    "format": "PNG",
+    "is_unknown": false,
+    "max_cos": 0.7126,
+    "thumbnail": "history/20261222_201315_333181.png"
+  },
+  {
+    "id": "20261222_201248_510201",
+    "timestamp": "2026-12-22 20:12:48",
+    "country": "Georgia",
+    "confidence": 0.998089,
+    "shared_aliases": [],
+    "source": "66bf25a3622ffbe9928955a6_ge.svg",
+    "format": "SVG",
+    "is_unknown": false,
+    "max_cos": 0.8902,
+    "thumbnail": "history/20261222_201248_510201.png"
+  },
+  {
+    "id": "20261222_201155_dfff38",
+    "timestamp": "2026-12-22 20:11:55",
+    "country": "Norway",
+    "confidence": 0.997403,
+    "shared_aliases": [
+      "Bouvet Island",
+      "Svalbard and Jan Mayen"
+    ],
+    "source": "66bf1f353a1353fba261110f_bv.svg",
+    "format": "SVG",
+    "is_unknown": false,
+    "max_cos": 0.7077,
+    "thumbnail": "history/20261222_201155_dfff38.png"
+  },
+  {
+    "id": "20261222_185058_fff78a",
+    "timestamp": "2026-12-22 18:50:58",
+    "country": "Syria",
+    "confidence": 0.999167,
+    "shared_aliases": [],
+    "source": "images.png",
+    "format": "PNG",
+    "is_unknown": false,
+    "max_cos": 0.7181,
+    "thumbnail": "history/20261222_185058_fff78a.png"
+  },
+  {
+    "id": "20261222_184907_5084e4",
+    "timestamp": "2026-12-22 18:49:07",
+    "country": "Ghana",
+    "confidence": 0.890753,
+    "shared_aliases": [],
+    "source": "66bf438a5b07a53217a12782_sy.svg",
+    "format": "SVG",
+    "is_unknown": false,
+    "max_cos": 0.6844,
+    "thumbnail": "history/20261222_184907_5084e4.png"
+  },
+  {
+    "id": "20261222_184859_cd2fc3",
+    "timestamp": "2026-12-22 18:48:59",
+    "country": "French Southern and Antarctic Lands",
+    "confidence": 0.992652,
+    "shared_aliases": [
+      "French Southern Territories"
+    ],
+    "source": "66bf43898c1cf7591b9a5468_tf.svg",
+    "format": "SVG",
+    "is_unknown": false,
+    "max_cos": 0.7305,
+    "thumbnail": "history/20261222_184859_cd2fc3.png"
+  },
+  {
+    "id": "20261222_182542_331acd",
+    "timestamp": "2026-12-22 18:25:42",
+    "country": "North Korea",
+    "confidence": 0.991999,
+    "shared_aliases": [],
+    "source": "66bf438a5b07a53217a12782_sy.svg",
+    "format": "SVG",
+    "is_unknown": false,
+    "max_cos": 0.6289,
+    "thumbnail": "history/20261222_182542_331acd.png"
+  },
+  {
+    "id": "20261222_181415_478ecf",
+    "timestamp": "2026-12-22 18:14:15",
+    "country": "Pitcairn Islands",
+    "confidence": 0.844289,
+    "shared_aliases": [],
+    "source": "66bf43898c1cf7591b9a5468_tf.svg",
+    "format": "SVG",
+    "is_unknown": false,
+    "max_cos": 0.7399,
+    "thumbnail": "history/20261222_181415_478ecf.png"
+  },
+  {
+    "id": "20261222_181334_24dd0b",
+    "timestamp": "2026-12-22 18:13:34",
+    "country": "Syria",
+    "confidence": 0.992957,
+    "shared_aliases": [],
+    "source": "66bf438a5b07a53217a12782_sy.svg",
+    "format": "SVG",
+    "is_unknown": false,
+    "max_cos": 0.7318,
+    "thumbnail": "history/20261222_181334_24dd0b.png"
+  },
+  {
+    "id": "20261222_180648_71ec2e",
+    "timestamp": "2026-12-22 18:06:48",
+    "country": "Gabon",
+    "confidence": 0.996977,
+    "shared_aliases": [],
+    "source": "66bf25a3cd6a3ee4e3453708_ga.svg",
+    "format": "SVG",
+    "is_unknown": false,
+    "max_cos": 0.6969,
+    "thumbnail": "history/20261222_180648_71ec2e.png"
+  },
+  {
+    "id": "20261222_175958_44b683",
+    "timestamp": "2026-12-22 17:59:58",
+    "country": "Gabon",
+    "confidence": 0.996977,
+    "shared_aliases": [],
+    "source": "66bf25a3cd6a3ee4e3453708_ga.svg",
+    "format": "SVG",
+    "is_unknown": false,
+    "max_cos": 0.6969,
+    "thumbnail": "history/20261222_175958_44b683.png"
+  }
+]

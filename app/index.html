@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flag Recognizer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-muted: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #34d399;
+      --err: #fb7185;
+      --err-soft: rgba(251, 113, 133, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 36px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      padding: 34px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      background: var(--card-muted);
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .dropzone-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .dropzone-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .error {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--err-soft);
+      border: 1px solid rgba(251, 113, 133, 0.4);
+      color: var(--err);
+      font-size: 0.92rem;
+    }
+
+    .result-grid {
+      display: none;
+      margin-top: 24px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 640px) {
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-box {
+      background: var(--card-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .preview-box img {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      background: #0b1120;
+    }
+
+    .preview-meta {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      word-break: break-all;
+    }
+
+    .top-match {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-country {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ok);
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+    }
+
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #0b1120;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, var(--accent));
+      transition: width 0.35s ease;
+    }
+
+    .bar-row.top .bar-fill {
+      background: linear-gradient(90deg, #10b981, var(--ok));
+    }
+
+    .latency {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: right;
+    }
+
+    .classes-panel {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .classes-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: var(--card-muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-line {
+      margin-top: 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Flag Recognizer</h1>
+      <p>MobileNetV2 transfer learning classifier &middot; Drop, browse, or paste (Ctrl+V) a flag image</p>
+    </header>
+
+    <section class="card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a flag image">
+        <div class="dropzone-title">Drop a flag image here, or click to choose a file</div>
+        <div class="dropzone-sub">PNG, JPG, WebP, or BMP (up to 10 MB) &middot; Paste from clipboard supported</div>
+        <input id="fileInput" type="file" accept="image/*" />
+      </div>
+
+      <div id="status" class="status-line"></div>
+      <div id="error" class="error" role="alert"></div>
+
+      <div id="resultGrid" class="result-grid">
+        <div class="preview-box">
+          <img id="previewImg" alt="Uploaded flag preview" />
+          <div id="previewMeta" class="preview-meta"></div>
+        </div>
+        <div>
+          <div class="top-match">
+            <div id="topCountry" class="top-country">—</div>
+            <div id="topConfidence" class="badge">—</div>
+          </div>
+          <div id="bars" class="bars"></div>
+          <div id="latency" class="latency"></div>
+        </div>
+      </div>
+
+      <div class="classes-panel">
+        <div id="classesTitle" class="classes-title">Supported Countries</div>
+        <div id="classPills" class="pills"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const statusEl = document.getElementById("status");
+    const errorEl = document.getElementById("error");
+    const resultGrid = document.getElementById("resultGrid");
+    const previewImg = document.getElementById("previewImg");
+    const previewMeta = document.getElementById("previewMeta");
+    const topCountry = document.getElementById("topCountry");
+    const topConfidence = document.getElementById("topConfidence");
+    const barsEl = document.getElementById("bars");
+    const latencyEl = document.getElementById("latency");
+    const classPills = document.getElementById("classPills");
+    const classesTitle = document.getElementById("classesTitle");
+
+    let currentObjectUrl = null;
+
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.style.display = "block";
+    }
+
+    function clearError() {
+      errorEl.textContent = "";
+      errorEl.style.display = "none";
+    }
+
+    async function loadClasses() {
+      try {
+        const res = await fetch("/health");
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.labels)) {
+          classesTitle.textContent = `Supported Countries (${data.labels.length})`;
+          classPills.innerHTML = "";
+          for (const label of data.labels) {
+            const span = document.createElement("span");
+            span.className = "pill";
+            span.textContent = label;
+            classPills.appendChild(span);
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function classifyFile(file) {
+      if (!file) return;
+      clearError();
+      statusEl.textContent = "Classifying...";
+
+      if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = URL.createObjectURL(file);
+      previewImg.src = currentObjectUrl;
+      previewMeta.textContent = `${file.name || "pasted-image"} (${(file.size / 1024).toFixed(1)} KB)`;
+
+      try {
+        const res = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": file.type || "application/octet-stream" },
+          body: file,
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showError(data.error || "Prediction failed.");
+          statusEl.textContent = "";
+          return;
+        }
+
+        const preds = data.predictions || [];
+        if (preds.length === 0) {
+          showError("No predictions returned.");
+          statusEl.textContent = "";
+          return;
+        }
+
+        const best = preds[0];
+        topCountry.textContent = best.country;
+        topConfidence.textContent = `${(best.confidence * 100).toFixed(1)}%`;
+
+        barsEl.innerHTML = "";
+        preds.forEach((item, idx) => {
+          const pct = (item.confidence * 100).toFixed(2);
+          const row = document.createElement("div");
+          row.className = idx === 0 ? "bar-row top" : "bar-row";
+          row.innerHTML = `
+            <div class="bar-label">
+              <span>${item.country}</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: ${Math.max(0.5, item.confidence * 100)}%"></div>
+            </div>
+          `;
+          barsEl.appendChild(row);
+        });
+
+        latencyEl.textContent = `Inference time: ${data.elapsed_ms} ms`;
+        resultGrid.style.display = "grid";
+        statusEl.textContent = "";
+      } catch (err) {
+        showError("Could not reach the local server.");
+        statusEl.textContent = "";
+      }
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files && fileInput.files[0]) classifyFile(fileInput.files[0]);
+    });
+
+    ["dragenter", "dragover"].forEach((evt) => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evt) => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+      });
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (file) classifyFile(file);
+    });
+
+    window.addEventListener("paste", (e) => {
+      const items = e.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          if (file) classifyFile(file);
+          return;
+        }
+      }
+    });
+
+    loadClasses();
+  </script>
+</body>
+</html>
